@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元宵节快乐</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 页面主体：淡红色背景，全屏适配 */
+        body {
+            background-color: #fef2f4; /* 主色调：淡红色 */
+            font-family: "微软雅黑", "宋体", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 装饰元素：淡红色圆点背景 */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#f8a5b0 2px, transparent 2px);
+            background-size: 30px 30px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 48px;
+            color: #d63384; /* 深一点的红色，突出标题 */
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* 祝福语样式 */
+        .blessing {
+            font-size: 20px;
+            color: #b42778; /* 中等红色，柔和不刺眼 */
+            text-align: center;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* 灯笼装饰（CSS绘制，无图片依赖） */
+        .lantern-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lantern {
+            width: 80px;
+            height: 100px;
+            position: relative;
+            animation: swing 3s ease-in-out infinite alternate;
+        }
+
+        /* 灯笼不同摆动节奏 */
+        .lantern:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .lantern:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .lantern:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        /* 灯笼主体 */
+        .lantern-body {
+            width: 80px;
+            height: 80px;
+            background-color: #f88396; /* 淡红偏粉，灯笼色 */
+            border-radius: 50% 50% 20% 20%;
+            border: 2px solid #d63384;
+            position: relative;
+        }
+
+        /* 灯笼底部 */
+        .lantern-bottom {
+            width: 60px;
+            height: 20px;
+            background-color: #d63384;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        /* 灯笼坠子 */
+        .lantern-tassel {
+            width: 2px;
+            height: 30px;
+            background-color: #d63384;
+            margin: 0 auto;
+            position: relative;
+        }
+        .lantern-tassel::after {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background-color: #f88396;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -5px;
+            left: -6.5px;
+        }
+
+        /* 底部小字 */
+        .footer {
+            font-size: 16px;
+            color: #b42778;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        /* 动画：渐入 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 动画：灯笼摆动 */
+        @keyframes swing {
+            from {
+                transform: rotate(-5deg);
+            }
+            to {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            .title {
+                font-size: 32px;
+            }
+            .blessing {
+                font-size: 18px;
+            }
+            .lantern {
+                width: 60px;
+                height: 80px;
+            }
+            .lantern-body {
+                width: 60px;
+                height: 60px;
+            }
+            .lantern-bottom {
+                width: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题 -->
+    <h1 class="title">元宵节快乐 🧧</h1>
+
+    <!-- 祝福语 -->
+    <div class="blessing">
+        灯火映万家，团圆共此时<br>
+        愿月圆人圆事事圆，花好灯好年年好<br>
+        祝大家元宵节安康，喜乐常伴！
+    </div>
+
+    <!-- 灯笼装饰 -->
+    <div class="lantern-container">
+        <div class="lantern">
+            <div class="lantern-body"></div>
+            <div class="lantern-bottom"></div>
+            <div class="lantern-tassel"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-body"></div>
+            <div class="lantern-bottom"></div>
+            <div class="lantern-tassel"></div>
+        </div>
+        <div class="lantern">
+            <div class="lantern-body"></div>
+            <div class="lantern-bottom"></div>
+            <div class="lantern-tassel"></div>
+        </div>
+    </div>
+
+    <!-- 底部小字 -->
+    <div class="footer">
+        元宵佳节 · 喜乐元宵
+    </div>
+</body>
+</html>
